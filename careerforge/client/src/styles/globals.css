@@ -1,0 +1,100 @@
+/* ── CareerForge Pro — Global Styles ─────────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Colors */
+  --bg:           #0c0f14;
+  --surface:      #13171f;
+  --panel:        #181d27;
+  --panel2:       #1e2535;
+  --border:       #232a38;
+  --border2:      #2d3650;
+  --accent:       #e8c97a;
+  --accent-dim:   rgba(232,201,122,0.12);
+  --accent2:      #5b8ef0;
+  --accent2-dim:  rgba(91,142,240,0.12);
+  --accent3:      #6ee7b7;
+  --accent3-dim:  rgba(110,231,183,0.1);
+  --purple:       #a78bfa;
+  --text:         #e8eaf0;
+  --text2:        #9aa3be;
+  --muted:        #6b7591;
+  --danger:       #f87171;
+  --danger-dim:   rgba(248,113,113,0.1);
+  --score-high:   #6ee7b7;
+  --score-med:    #e8c97a;
+  --score-low:    #f87171;
+
+  /* Typography */
+  --font-serif:   'DM Serif Display', serif;
+  --font-sans:    'DM Sans', sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+
+  /* Spacing */
+  --radius-sm:    6px;
+  --radius:       9px;
+  --radius-lg:    14px;
+
+  /* Shadows */
+  --shadow-sm:    0 1px 4px rgba(0,0,0,0.3);
+  --shadow:       0 4px 24px rgba(0,0,0,0.4);
+  --shadow-lg:    0 8px 48px rgba(0,0,0,0.5);
+}
+
+html, body, #root {
+  height: 100%;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbars */
+* { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+*::-webkit-scrollbar { width: 5px; height: 5px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
+/* Focus */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+
+/* Resume keyword highlight */
+.kw-highlight {
+  background: rgba(232,201,122,0.35);
+  border-radius: 2px;
+  color: #1a1a2e;
+  padding: 0 2px;
+}
+
+/* ── Animations ─────────────────────────────────────────────────────────────── */
+@keyframes fadeUp   { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeIn   { from { opacity:0; } to { opacity:1; } }
+@keyframes slideIn  { from { transform:translateX(-16px); opacity:0; } to { transform:translateX(0); opacity:1; } }
+@keyframes pulse    { 0%,100% { opacity:1; } 50% { opacity:0.5; } }
+@keyframes spin     { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
+@keyframes shimmer  {
+  0%   { background-position: -400px 0; }
+  100% { background-position:  400px 0; }
+}
+
+.fade-up  { animation: fadeUp  0.35s ease forwards; }
+.fade-in  { animation: fadeIn  0.25s ease forwards; }
+.slide-in { animation: slideIn 0.3s ease forwards; }
+
+/* Skeleton loader */
+.skeleton {
+  background: linear-gradient(90deg, var(--panel) 25%, var(--panel2) 50%, var(--panel) 75%);
+  background-size: 400px 100%;
+  animation: shimmer 1.4s ease infinite;
+  border-radius: var(--radius-sm);
+}
+
+/* ── Utility classes ─────────────────────────────────────────────────────────── */
+.text-muted   { color: var(--muted); }
+.text-accent  { color: var(--accent); }
+.text-accent2 { color: var(--accent2); }
+.text-danger  { color: var(--danger); }
+.text-high    { color: var(--score-high); }
+.mono         { font-family: var(--font-mono); }
+.serif        { font-family: var(--font-serif); }

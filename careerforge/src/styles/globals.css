@@ -1,0 +1,69 @@
+/* CareerForge Pro — Global Styles */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg:           #0c0f14;
+  --surface:      #13171f;
+  --panel:        #181d27;
+  --border:       #232a38;
+  --accent:       #e8c97a;
+  --accent2:      #5b8ef0;
+  --accent3:      #6ee7b7;
+  --text:         #e8eaf0;
+  --muted:        #6b7591;
+  --danger:       #f87171;
+  --score-high:   #6ee7b7;
+  --score-med:    #e8c97a;
+  --score-low:    #f87171;
+  --font-serif:   'DM Serif Display', serif;
+  --font-sans:    'DM Sans', sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+}
+
+html, body, #root {
+  height: 100%;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar        { width: 5px; height: 5px; }
+::-webkit-scrollbar-track  { background: transparent; }
+::-webkit-scrollbar-thumb  { background: var(--border); border-radius: 99px; }
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Keyword highlight on resume paper */
+.kw-highlight {
+  background: rgba(232, 201, 122, 0.38);
+  border-radius: 2px;
+  color: #1a1a2e;
+  padding: 0 1px;
+}
+
+/* Fade-up animation */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up {
+  animation: fadeUp 0.35s ease forwards;
+}
+
+/* Pulse animation for ATS score */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.6; }
+}
